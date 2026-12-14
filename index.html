@@ -21,6 +21,12 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="stylesheet" href="style.css">
+<style>
+  /* Produktkarten: Name immer 2 Zeilen hoch, Button immer unten → alle Buttons auf gleicher Höhe */
+  .product-card { display: flex; flex-direction: column; }
+  .product-card .product-name { min-height: 3em; display: flex; align-items: center; justify-content: center; line-height: 1.5; }
+  .product-card .add-btn { margin-top: auto; }
+</style>
 </head>
 <body>
   <div class="bg-art" aria-hidden="true">
