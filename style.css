@@ -48,7 +48,7 @@ header.topbar .inner {
   display: flex; align-items: center; justify-content: space-between; gap: 18px;
 }
 .brand { display: flex; align-items: center; gap: 10px; color: inherit; }
-.brand img { height: 58px; width: auto; object-fit: contain; }
+.brand img { height: 66px; width: auto; object-fit: contain; }
 .brand .brand-text { line-height: 1.2; }
 .brand h1 { margin: 0; color: var(--green); font-size: 20px; }
 .brand p { margin: 2px 0 0; color: var(--gold); font-size: 10px; letter-spacing: 1.2px; direction: ltr; text-align: right; }
@@ -798,3 +798,20 @@ footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; hei
   background: linear-gradient(45deg, #f09433, #dc2743 45%, #bc1888); box-shadow: 0 6px 16px rgba(188,24,136,.25); }
 .insta-link:hover { filter: brightness(1.06); }
 .insta-link svg { width: 18px; height: 18px; }
+
+/* ---------- Wehende Afghanistan-Flagge (animiertes WebP mit Transparenz) ---------- */
+.wflag { --w: 48px; display: inline-block; width: var(--w); vertical-align: middle; position: relative; flex-shrink: 0; line-height: 0; }
+.wflag img { width: 100%; height: auto; display: block; filter: drop-shadow(0 3px 4px rgba(0,0,0,.18)); }
+.wflag.pole { margin-inline-start: 10px; }
+.wflag.pole::before { content: ""; position: absolute; left: -2px; top: 4%; bottom: -12%; width: 5px; border-radius: 3px;
+  background: linear-gradient(90deg, #8a6a2c, #e6cd8f 45%, #9b7733); }
+.wflag.pole::after { content: ""; position: absolute; left: -4px; top: 0; width: 9px; height: 9px; border-radius: 50%; background: #e6cd8f; }
+.brand .hdr-flag { --w: 54px; margin-inline-start: 8px; }
+.about-flag { display: grid; justify-items: center; gap: 44px; padding: 16px 0 10px; }
+.about-flag .wflag { --w: 210px; }
+.about-flag .cap { font-weight: 800; color: #fff; font-size: 15px; text-align: center; }
+.about-flag .cap small { display: block; color: var(--gold-light); font-weight: 400; font-family: var(--font-head-de); font-style: italic; }
+.origin-flag { display: inline-flex; align-items: center; gap: 8px; }
+.origin-flag .wflag { --w: 36px; }
+.trust-bar .wflag { --w: 36px; }
+@media (max-width: 560px) { .brand .hdr-flag { --w: 36px; } .about-flag .wflag { --w: 160px; } }
