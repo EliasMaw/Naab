@@ -1,5 +1,0 @@
-Lora (Lora.woff, Lora-Italic.woff)
-Copyright The Lora Project Authors – SIL Open Font License 1.1 (https://openfontlicense.org)
-Untermenge für lateinische Schrift, als WOFF gespeichert.
-
-Vazirmatn (Vazirmatn-Variable.woff2) – Copyright The Vazirmatn Project Authors, SIL Open Font License 1.1 (siehe Vazirmatn-OFL.txt)
