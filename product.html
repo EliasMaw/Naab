@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Naab – محصول | Produkt</title>
+<meta name="description" content="Naab – afghanische Trockenfrüchte, Nüsse und mehr aus Osnabrück. Walnüsse, Mandeln, Pistazien, Rosinen, Feigen, Maulbeeren, Tee – Versand in ganz Deutschland.">
+<meta name="theme-color" content="#075c35">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Naab – Afghan Dried Fruits &amp; More">
+<meta property="og:title" content="Naab – محصول | Produkt">
+<meta property="og:description" content="Naab – afghanische Trockenfrüchte, Nüsse und mehr aus Osnabrück. Walnüsse, Mandeln, Pistazien, Rosinen, Feigen, Maulbeeren, Tee – Versand in ganz Deutschland.">
+<meta property="og:url" content="https://eliasmaw.github.io/Naab/product.html">
+<meta property="og:image" content="https://eliasmaw.github.io/Naab/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://eliasmaw.github.io/Naab/product.html">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-art" aria-hidden="true">
+    <span class="bg-pattern"></span>
+    <svg class="bg-leaf l1" viewBox="0 0 100 100"><path d="M50 95C20 75 12 40 50 5c38 35 30 70 0 90z" fill="#0f5a3c"/><path d="M50 92V12" stroke="#fbf7ee" stroke-width="2"/><path d="M50 40l-14-10M50 55l-18-12M50 70l-14-10M50 40l14-10M50 55l18-12M50 70l14-10" stroke="#fbf7ee" stroke-width="1.4"/></svg>
+    <svg class="bg-leaf l2" viewBox="0 0 100 100"><path d="M50 8c22 10 30 40 22 62-6 16-16 24-22 24s-16-8-22-24C20 48 28 18 50 8z" fill="#c39a45"/><path d="M50 14v76" stroke="#fbf7ee" stroke-width="1.6" opacity=".7"/></svg>
+    <svg class="bg-leaf l3" viewBox="0 0 100 100"><path d="M50 95C20 75 12 40 50 5c38 35 30 70 0 90z" fill="#5d9b4b"/><path d="M50 92V12" stroke="#fbf7ee" stroke-width="2"/></svg>
+    <svg class="bg-leaf l4" viewBox="0 0 100 100"><path d="M50 8c22 10 30 40 22 62-6 16-16 24-22 24s-16-8-22-24C20 48 28 18 50 8z" fill="#0f5a3c"/></svg>
+  </div>
+  <header class="topbar">
+    <div class="inner">
+      <a class="brand" href="index.html">
+        <img src="assets/naab-logo.webp" alt="Naab – Afghan Dried Fruits &amp; More">
+        <div class="brand-text">
+          <h1>Naab</h1>
+          <p>AFGHAN DRIED FRUITS &amp; MORE</p>
+        </div>
+        <span data-flag="hdr-flag"></span>
+      </a>
+      <nav class="mainnav">
+        <a href="index.html" data-i18n="nav.home">خانه</a>
+        <a href="products.html" data-i18n="nav.products">محصولات</a>
+        <a href="about.html" data-i18n="nav.about">درباره ما</a>
+        <a href="contact.html" data-i18n="nav.contact">تماس</a>
+      </nav>
+      <div class="header-actions">
+        <button class="lang-btn" onclick="toggleLang()" data-i18n="lang.switch" aria-label="Sprache / زبان">DE</button>
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menü">☰</button>
+        <button class="cart-btn" onclick="openCart()">
+          🛒 <span data-i18n="cart.btn">سبد خرید</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div id="pd"></div>
+    <div class="section-head" id="moreHead" style="display:none"><h2 id="moreTitle"></h2></div>
+    <div class="products" id="moreGrid"></div>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeCart()"></div>
+  <aside class="drawer" id="cartDrawer">
+    <div class="drawer-head">
+      <h3 data-i18n="cart.title">سبد خرید</h3>
+      <button class="close-btn" onclick="closeCart()" aria-label="close">×</button>
+    </div>
+    <div class="drawer-items" id="cartItems"></div>
+    <div class="drawer-foot" id="cartFoot"></div>
+  </aside>
+
+  <div class="modal" id="checkoutModal" onclick="closeModalFromBackdrop(event)">
+    <div class="modal-card" id="checkoutStep"></div>
+  </div>
+
+  <a class="wa-float" href="https://wa.me/4917674701582" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.5.7 4.9 2 7L3 29l6.6-2.1c2 1.1 4.2 1.6 6.4 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1.2 1.3-3.8-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5.2 9.8 10 5.1 16 5.1s10.8 4.7 10.8 10.5S22 26.1 16 26.1zm5.9-7.8c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2.1-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+  </a>
+
+  <div class="toast" id="toast"></div>
+  <button class="mobile-cart-bar" id="mobileCartBar" onclick="openCart()" aria-label="Warenkorb"></button>
+
+  <footer>
+    <div class="inner">
+      <img class="footer-logo" src="assets/naab-logo.webp" alt="Naab – Afghan Dried Fruits &amp; More" loading="lazy">
+      <a class="insta-link" href="https://www.instagram.com/naab.osna/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg> @naab.osna</a>
+      <nav class="legal-links">
+        <a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><a href="widerruf.html">Widerruf</a><a href="contact.html" data-i18n="nav.contact">تماس</a>
+      </nav>
+      <div class="rights" data-i18n="footer.rights">© Naab 2026 — تمام حقوق محفوظ است</div>
+      <div class="credit"><span data-i18n="footer.credit">طراحی و توسعه توسط</span><a href="https://eliasmaw.github.io/mzdTech/" target="_blank" rel="noopener" title="mzdTech – IT Solutions, Products &amp; Education"><img src="assets/mzdtech-logo.png" alt="mzdTech – IT Solutions, Products &amp; Education"></a></div>
+    </div>
+  </footer>
+
+  <script src="cart.js"></script>
+  <script>
+
+    const pid = new URLSearchParams(location.search).get('id');
+    let pdSize = 'half', pdImg = 'card';
+    function renderPD() {
+      const p = PRODUCTS.find(x => x.id === pid), box = document.getElementById('pd');
+      if (!p) { box.innerHTML = `<div class="panel"><div class="panel-body empty-note">${t('notfound')} <a href="products.html">${t('back')}</a></div></div>`; return; }
+      document.title = 'Naab – ' + pName(p) + ' | ' + p.en;
+      if (p.only) pdSize = p.only;
+      const v = variant(p, pdSize), vh = variant(p, 'half'), vf = variant(p, 'full');
+      box.innerHTML = `
+        <a class="pd-back" href="products.html?cat=${p.cat}">${t('back')}</a>
+        <section class="panel pd">
+          <div class="pd-gallery">
+            <div class="pd-main${pdImg === 'card' && p.cardFit ? ' contain' : ''}">${pdImg === 'card' ? cardImg(p) : posterImg(p, true)}
+              ${v.old ? `<span class="sale-badge">−${Math.round((1 - v.price / v.old) * 100)}%</span>` : ''}</div>
+            <div class="pd-thumbs">
+              <button class="${pdImg === 'card' ? 'on' : ''}" onclick="pdImg='card';renderPD()"><img src="${cardSrc(p)}" alt=""></button>
+              <button class="${pdImg === 'poster' ? 'on' : ''}" onclick="pdImg='poster';renderPD()"><img src="${posterSrc(p)}" alt=""></button>
+            </div>
+          </div>
+          <div class="pd-info">
+            <div class="pd-cat">${CAT_ICON[p.cat]} ${t('cat.' + p.cat)}</div>
+            <h2>${escapeHtml(pName(p))}</h2>
+            <div class="pd-en">${escapeHtml(p.en)}</div>
+            <p class="pd-desc">${escapeHtml(pDesc(p))}</p>
+            <div class="label">${t('size')}</div>
+            ${p.only ? `<div class="size-toggle big single"><span class="on">${vf.unit}${p.cat === 'tea' ? ' · ' + t('pack') : ''}</span></div>` : `<div class="size-toggle big">
+              <button class="${pdSize === 'half' ? 'on' : ''}" onclick="pdSize='half';renderPD()">${vh.unit}</button>
+              <button class="${pdSize === 'full' ? 'on' : ''}" onclick="pdSize='full';renderPD()">${vf.unit}</button>
+            </div>`}
+            <div class="pd-price">${priceHTML(v)}</div>
+            ${basePriceHTML(v)}
+            ${SHOP.offerEnd ? `<div class="base-price">${t('offer.until', { d: SHOP.offerEnd })}</div>` : ''}
+            <button class="s-add pd-add" onclick="addToCart('${p.id}', pdSize)">🛒 ${t('add')}</button>
+            <dl class="pd-facts">
+              <div><dt>${t('origin')}</dt><dd>${p.origin === 'af' ? `<span class="origin-flag">${flagHTML('')} ${t('origin.af')}</span>` : p.origin ? t('origin.' + p.origin) : '—'}</dd></div>
+              <div><dt>${t('allergens')}</dt><dd>${p.nuts ? '⚠️ ' + t('allergen.nuts') : t('allergen.none')}</dd></div>
+              <div><dt>${t('storage')}</dt><dd>${t('storage.text')}</dd></div>
+            </dl>
+          </div>
+        </section>`;
+      const more = PRODUCTS.filter(x => x.cat === p.cat && x.id !== p.id);
+      document.getElementById('moreHead').style.display = more.length ? '' : 'none';
+      document.getElementById('moreTitle').textContent = t('cat.' + p.cat);
+      document.getElementById('moreGrid').innerHTML = more.map(x => productCardHTML(x)).join('');
+    }
+    document.addEventListener('langchange', renderPD);
+    document.addEventListener('DOMContentLoaded', renderPD);
+
+  </script>
+</body>
+</html>
